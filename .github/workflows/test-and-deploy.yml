@@ -51,6 +51,12 @@ jobs:
       - name: Run linter
         run: bundle exec rubocop
 
+      # make test-docker runs the mock server with Docker Compose, which the ubuntu-x64 image doesn't include.
+      - name: Install Docker Compose
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y docker-compose
+
       - name: Run tests
         run: make test-docker version=ruby:${{ matrix.ruby }}
 
