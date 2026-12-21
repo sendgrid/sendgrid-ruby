@@ -217,7 +217,7 @@ class TestMail < Minitest::Test
       'custom_args' => {
         'Integer' => '1',
         'Array' => '[1, "a", true]',
-        'Hash' => '{"a"=>1, "b"=>2}'
+        'Hash' => { 'a' => 1, 'b' => 2 }.to_s # Hash#to_s format changed in Ruby 3.4
       }
     }
     assert_equal mail.to_json, expected_json
